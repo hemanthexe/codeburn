@@ -1,4 +1,5 @@
 import type { BillingMode } from '../models.js'
+import type { CachedParentDependency } from '../session-cache.js'
 import type { DateRange, ToolCall } from '../types.js'
 
 export type SessionSource = {
@@ -41,6 +42,8 @@ export type SessionParser = {
   // True after parse() when the source holds usage this parse left for a later
   // one, so the source is read again even while its file is unchanged.
   incomplete?: () => boolean
+  // Resolved parent file dependency (Pi/OMP forks) captured during parse().
+  parentDependency?: () => CachedParentDependency | undefined
 }
 
 export type ParsedProviderCall = {
